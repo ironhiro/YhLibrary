@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\YhLibrary.Mdb\YhLibrary.Mdb.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Serial\YhLibrary.Serial.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Framing\YhLibrary.Framing.csproj" />
+  </ItemGroup>
+
+</Project>

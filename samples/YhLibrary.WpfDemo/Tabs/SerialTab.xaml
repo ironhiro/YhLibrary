@@ -1,0 +1,58 @@
+<UserControl x:Class="YhLibrary.WpfDemo.Tabs.SerialTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <GroupBox Header="Port settings" Grid.Row="0" Margin="0,0,0,6">
+            <StackPanel Orientation="Horizontal" Margin="6">
+                <TextBlock Text="Port:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ComboBox x:Name="PortCombo" Width="100" />
+                <Button Content="Refresh" Margin="4,0,0,0" Padding="8,4" Click="OnRefreshPortsClick" />
+
+                <TextBlock Text="Baud:" VerticalAlignment="Center" Margin="16,0,8,0" />
+                <ComboBox x:Name="BaudCombo" Width="80" SelectedIndex="0">
+                    <ComboBoxItem>9600</ComboBoxItem>
+                    <ComboBoxItem>19200</ComboBoxItem>
+                    <ComboBoxItem>38400</ComboBoxItem>
+                    <ComboBoxItem>57600</ComboBoxItem>
+                    <ComboBoxItem>115200</ComboBoxItem>
+                </ComboBox>
+
+                <TextBlock Text="Codec:" VerticalAlignment="Center" Margin="16,0,8,0" />
+                <ComboBox x:Name="CodecCombo" Width="170" SelectedIndex="0">
+                    <ComboBoxItem>Delimiter (\n)</ComboBoxItem>
+                    <ComboBoxItem>Length-prefixed (1 byte)</ComboBoxItem>
+                    <ComboBoxItem>Length-prefixed (2 byte BE)</ComboBoxItem>
+                    <ComboBoxItem>Fixed size (8)</ComboBoxItem>
+                </ComboBox>
+
+                <Button x:Name="ConnectButton" Content="Open" Margin="16,0,0,0" Padding="10,4" Click="OnConnectClick" />
+                <TextBlock x:Name="StatusLabel" Margin="16,0,0,0" VerticalAlignment="Center" Foreground="DarkSlateGray" />
+            </StackPanel>
+        </GroupBox>
+
+        <Grid Grid.Row="1" Margin="0,0,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="SendBox" Text="hello" />
+            <Button Grid.Column="1" Content="Send frame" Margin="8,0,0,0" Padding="10,4" Click="OnSendClick" />
+        </Grid>
+
+        <TextBlock Grid.Row="2" Text="Hex toggle: input above as hex bytes (space-separated, e.g. '01 02 0A')." Foreground="Gray" Margin="0,0,0,4" />
+        <CheckBox x:Name="HexModeCheck" Grid.Row="3" Content="Treat input as hex" Margin="0,0,0,6" />
+
+        <GroupBox Header="Log" Grid.Row="4">
+            <TextBox x:Name="LogBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" FontFamily="Consolas" />
+        </GroupBox>
+    </Grid>
+</UserControl>

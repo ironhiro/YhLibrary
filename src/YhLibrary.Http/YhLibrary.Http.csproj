@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\YhLibrary.Serialization\YhLibrary.Serialization.csproj" />
+    <ProjectReference Include="..\YhLibrary.Shared\YhLibrary.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

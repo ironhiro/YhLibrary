@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/YhLibrary.WpfDemo/YhLibrary.WpfDemo.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/YhLibrary.Framing/YhLibrary.Framing.csproj" />
+    <Project Path="src/YhLibrary.Grpc/YhLibrary.Grpc.csproj" />
+    <Project Path="src/YhLibrary.Http/YhLibrary.Http.csproj" />
+    <Project Path="src/YhLibrary.Mdb/YhLibrary.Mdb.csproj" />
+    <Project Path="src/YhLibrary.Native/YhLibrary.Native.csproj" />
+    <Project Path="src/YhLibrary.Serial/YhLibrary.Serial.csproj" />
+    <Project Path="src/YhLibrary.Serialization/YhLibrary.Serialization.csproj" />
+    <Project Path="src/YhLibrary.Shared/YhLibrary.Shared.csproj" />
+    <Project Path="src/YhLibrary.Sockets/YhLibrary.Sockets.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/YhLibrary.Framing.Tests/YhLibrary.Framing.Tests.csproj" />
+    <Project Path="tests/YhLibrary.Grpc.Tests/YhLibrary.Grpc.Tests.csproj" />
+    <Project Path="tests/YhLibrary.Http.Tests/YhLibrary.Http.Tests.csproj" />
+    <Project Path="tests/YhLibrary.Mdb.Tests/YhLibrary.Mdb.Tests.csproj" />
+    <Project Path="tests/YhLibrary.Native.Tests/YhLibrary.Native.Tests.csproj" />
+    <Project Path="tests/YhLibrary.Serialization.Tests/YhLibrary.Serialization.Tests.csproj" />
+    <Project Path="tests/YhLibrary.Sockets.Tests/YhLibrary.Sockets.Tests.csproj" />
+  </Folder>
+</Solution>

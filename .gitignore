@@ -1,0 +1,109 @@
+# ============================================================
+# .NET / Visual Studio build artifacts
+# ============================================================
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+
+# Build results / publish output
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Pp]ublish/
+PublishScripts/
+
+# .NET / NuGet
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.nuget.props
+*.nuget.targets
+*.nupkg
+*.snupkg
+*.lock.json
+
+# MSBuild Binary and Structured Log
+*.binlog
+
+# StyleCop / SonarQube / coverage
+StyleCopReport.xml
+*.coverage
+*.coveragexml
+TestResults/
+[Cc]overage/
+coverage*.json
+coverage*.xml
+coverage*.info
+.coverlet/
+
+# Roslyn cache
+*.GeneratedMSBuildEditorConfig.editorconfig
+
+# ============================================================
+# IDE / editor
+# ============================================================
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.[Pp]ublish.xml
+*.azurePubxml
+*.[Pp]ublish[Pp]rofile
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Rider
+.idea/
+*.sln.iml
+
+# ============================================================
+# Test/runtime artifacts
+# ============================================================
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+
+# ============================================================
+# Secrets / personal config (NEVER COMMIT)
+# ============================================================
+# Claude Code 설정/에이전트 (개인 도구)
+.claude/
+
+# Generic secret/local-override patterns
+secrets/
+secrets.local.*
+*.local.json
+*.local.env
+*.Secrets.cs
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# User-specific MSBuild scripts
+*.user
+*.userosscache
+
+# ============================================================
+# OS junk
+# ============================================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

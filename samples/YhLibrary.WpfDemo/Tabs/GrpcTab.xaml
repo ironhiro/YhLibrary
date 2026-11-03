@@ -1,0 +1,42 @@
+<UserControl x:Class="YhLibrary.WpfDemo.Tabs.GrpcTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,8">
+            <Button Content="Start in-proc server" Padding="12,4" Click="OnStartServer" />
+            <Button x:Name="StopBtn" Content="Stop server" Padding="12,4" Margin="8,0,0,0"
+                    Click="OnStopServer" IsEnabled="False" />
+            <TextBlock x:Name="ServerStatus" VerticalAlignment="Center" Margin="16,0,0,0"
+                       Foreground="DarkSlateGray" Text="server: stopped" />
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="0,0,0,4">
+            <TextBlock Text="Name:" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox x:Name="NameBox" Width="200" Text="World" />
+            <TextBlock Text="Bearer (optional):" VerticalAlignment="Center" Margin="16,0,8,0" />
+            <TextBox x:Name="TokenBox" Width="240" />
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="2" Margin="0,8,0,8">
+            <Button Content="Unary (SayHello)" Padding="12,4" Click="OnUnaryClick" />
+            <Button Content="Server streaming (SayHellos)" Padding="12,4" Margin="8,0,0,0"
+                    Click="OnStreamingClick" />
+            <Button Content="Clear log" Padding="12,4" Margin="8,0,0,0" Click="OnClearClick" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="3" x:Name="StatusLabel" Margin="0,0,0,4" Foreground="DarkSlateGray" />
+
+        <GroupBox Header="Output" Grid.Row="4">
+            <TextBox x:Name="OutputBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" FontFamily="Consolas" />
+        </GroupBox>
+    </Grid>
+</UserControl>

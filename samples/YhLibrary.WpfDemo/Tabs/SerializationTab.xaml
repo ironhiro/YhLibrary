@@ -1,0 +1,36 @@
+<UserControl x:Class="YhLibrary.WpfDemo.Tabs.SerializationTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock Text="Serializer:" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <ComboBox x:Name="SerializerCombo" Width="160" SelectedIndex="0"
+                      SelectionChanged="OnSerializerChanged">
+                <ComboBoxItem>JSON</ComboBoxItem>
+                <ComboBoxItem>XML</ComboBoxItem>
+                <ComboBoxItem>YAML</ComboBoxItem>
+                <ComboBoxItem>Protobuf (binary)</ComboBoxItem>
+                <ComboBoxItem>MessagePack (binary)</ComboBoxItem>
+            </ComboBox>
+            <Button Content="Serialize sample object" Margin="16,0,0,0" Padding="10,4" Click="OnSerializeSampleClick" />
+            <Button Content="Round-trip input → output" Margin="8,0,0,0" Padding="10,4" Click="OnRoundTripClick" />
+        </StackPanel>
+
+        <GroupBox Header="Input" Grid.Row="1">
+            <TextBox x:Name="InputBox" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" />
+        </GroupBox>
+
+        <TextBlock Grid.Row="2" x:Name="StatusLabel" Margin="0,8,0,4" Foreground="DarkSlateGray" />
+
+        <GroupBox Header="Output" Grid.Row="3">
+            <TextBox x:Name="OutputBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" />
+        </GroupBox>
+    </Grid>
+</UserControl>

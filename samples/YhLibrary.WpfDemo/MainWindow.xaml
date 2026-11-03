@@ -1,0 +1,29 @@
+<Window x:Class="YhLibrary.WpfDemo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:tabs="clr-namespace:YhLibrary.WpfDemo.Tabs"
+        Title="YhLibrary Demo" Height="700" Width="1100">
+    <TabControl Margin="6">
+        <TabItem Header="Serialization">
+            <tabs:SerializationTab />
+        </TabItem>
+        <TabItem Header="Http">
+            <tabs:HttpTab />
+        </TabItem>
+        <TabItem Header="gRPC">
+            <tabs:GrpcTab />
+        </TabItem>
+        <TabItem Header="Sockets">
+            <tabs:SocketsTab />
+        </TabItem>
+        <TabItem Header="Serial">
+            <tabs:SerialTab />
+        </TabItem>
+        <TabItem Header="MDB">
+            <tabs:MdbTab />
+        </TabItem>
+        <TabItem Header="Native">
+            <tabs:NativeTab />
+        </TabItem>
+    </TabControl>
+</Window>

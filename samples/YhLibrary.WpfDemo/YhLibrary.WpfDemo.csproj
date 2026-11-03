@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\YhLibrary.Serialization\YhLibrary.Serialization.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Http\YhLibrary.Http.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Framing\YhLibrary.Framing.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Sockets\YhLibrary.Sockets.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Serial\YhLibrary.Serial.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Mdb\YhLibrary.Mdb.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Native\YhLibrary.Native.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Grpc\YhLibrary.Grpc.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Serilog" />
+    <PackageReference Include="Serilog.Sinks.Debug" />
+    <PackageReference Include="Serilog.Sinks.File" />
+    <PackageReference Include="Grpc.AspNetCore" />
+    <PackageReference Include="Grpc.Net.Client" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="Protos\demo_greeter.proto" GrpcServices="Both" />
+  </ItemGroup>
+
+</Project>
