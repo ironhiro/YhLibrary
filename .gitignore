@@ -81,8 +81,10 @@ nunit-*.xml
 # ============================================================
 # Secrets / personal config (NEVER COMMIT)
 # ============================================================
-# Claude Code 설정/에이전트 (개인 도구)
-.claude/
+# Claude Code 개인 설정은 제외하고, 하네스(에이전트·워크플로)는 저장소에 포함
+.claude/*
+!.claude/agents/
+!.claude/workflows/
 
 # Generic secret/local-override patterns
 secrets/
