@@ -1,0 +1,142 @@
+[
+  {
+    "id": "card-approve",
+    "title": "\uCE74\uB4DC \uC2B9\uC778",
+    "category": "offline",
+    "passed": true,
+    "expected": "Approved",
+    "actual": "Approved",
+    "elapsedMs": 81.3645,
+    "error": null
+  },
+  {
+    "id": "qr-approve",
+    "title": "QR \uC2B9\uC778 (\uCE74\uB4DC\uC640 \uAC19\uC740 \uB2E8\uB9D0 \uACF5\uC720)",
+    "category": "offline",
+    "passed": true,
+    "expected": "Approved",
+    "actual": "Approved",
+    "elapsedMs": 21.3271,
+    "error": null
+  },
+  {
+    "id": "card-decline",
+    "title": "\uCE74\uB4DC \uAC70\uC808 (\uC794\uC561\uBD80\uC871 51)",
+    "category": "offline",
+    "passed": true,
+    "expected": "Declined (51)",
+    "actual": "Declined (51)",
+    "elapsedMs": 15.6703,
+    "error": null
+  },
+  {
+    "id": "lost-response-reconciled",
+    "title": "\uC751\uB2F5 \uC720\uC2E4 \u2192 \uC870\uD68C\uB85C \uC2B9\uC778 \uD655\uC815",
+    "category": "recovery",
+    "passed": true,
+    "expected": "Approved",
+    "actual": "Approved",
+    "elapsedMs": 409.6715,
+    "error": null
+  },
+  {
+    "id": "no-response-reconciled",
+    "title": "\uBB34\uC751\uB2F5 \u2192 \uC870\uD68C \uACB0\uACFC \uC5C6\uC74C(NF) \u2192 \uBBF8\uC2B9\uC778\uC73C\uB85C \uD655\uC815\uD558\uC9C0 \uC54A\uACE0 Unknown \uC720\uC9C0",
+    "category": "recovery",
+    "passed": true,
+    "expected": "Unknown (YH_NO_RESPONSE)",
+    "actual": "Unknown (YH_NO_RESPONSE)",
+    "elapsedMs": 405.7811,
+    "error": null
+  },
+  {
+    "id": "no-response-unknown",
+    "title": "\uBB34\uC751\uB2F5 \u002B \uC790\uB3D9\uC870\uD68C \uB054 \u2192 Unknown",
+    "category": "recovery",
+    "passed": true,
+    "expected": "Unknown (YH_NO_RESPONSE)",
+    "actual": "Unknown (YH_NO_RESPONSE)",
+    "elapsedMs": 409.4164,
+    "error": null
+  },
+  {
+    "id": "garbage-frame",
+    "title": "\uAE68\uC9C4 \uC751\uB2F5 \uD504\uB808\uC784 \u2192 Unknown(\uD504\uB85C\uD1A0\uCF5C \uC624\uB958)",
+    "category": "recovery",
+    "passed": true,
+    "expected": "Unknown (YH_PROTOCOL_ERROR)",
+    "actual": "Unknown (YH_PROTOCOL_ERROR)",
+    "elapsedMs": 11.7694,
+    "error": null
+  },
+  {
+    "id": "channel-recovers",
+    "title": "\uD0C0\uC784\uC544\uC6C3 \uD6C4 \uCC44\uB110 \uC7AC\uC5F0\uACB0 \u2192 \uB2E4\uC74C \uACB0\uC81C \uC815\uC0C1",
+    "category": "recovery",
+    "passed": true,
+    "expected": "Unknown \u2192 Approved",
+    "actual": "Unknown (YH_NO_RESPONSE) \u2192 Approved",
+    "elapsedMs": 423.7035,
+    "error": null
+  },
+  {
+    "id": "cancel-flow",
+    "title": "\uC2B9\uC778 \u2192 \uCDE8\uC18C \u2192 \uC911\uBCF5\uCDE8\uC18C \uAC70\uC808",
+    "category": "offline",
+    "passed": true,
+    "expected": "Approved \u2192 Cancelled \u2192 Declined (C02)",
+    "actual": "Approved \u2192 Cancelled \u2192 Declined (C02)",
+    "elapsedMs": 17.0479,
+    "error": null
+  },
+  {
+    "id": "shared-channel-concurrency",
+    "title": "\uCE74\uB4DC\u00B7QR \uB3D9\uC2DC 20\uAC74 \u2192 \uD504\uB808\uC784 \uC11E\uC784 \uC5C6\uC74C",
+    "category": "offline",
+    "passed": true,
+    "expected": "20 Approved, 20 distinct tx, ledger matches",
+    "actual": "20 Approved, 20 distinct tx, ledger matches=True",
+    "elapsedMs": 304.6473,
+    "error": null
+  },
+  {
+    "id": "channel-unavailable",
+    "title": "\uB2E8\uB9D0 \uC5F0\uACB0 \uC2E4\uD328 \u2192 Failed(\uC694\uCCAD \uBBF8\uC804\uC1A1)",
+    "category": "offline",
+    "passed": true,
+    "expected": "Failed (YH_CHANNEL_UNAVAILABLE)",
+    "actual": "Failed (YH_CHANNEL_UNAVAILABLE)",
+    "elapsedMs": 1012.4153,
+    "error": null
+  },
+  {
+    "id": "online-checkout",
+    "title": "\uC628\uB77C\uC778: \uACB0\uC81C\uCC3D \u2192 \uC778\uC99D \u2192 \uC870\uD68C \uC2B9\uC778 \u2192 \uCDE8\uC18C",
+    "category": "online",
+    "passed": true,
+    "expected": "RequiresAction \u2192 Approved \u2192 Cancelled",
+    "actual": "RequiresAction \u2192 Approved \u2192 Cancelled",
+    "elapsedMs": 37.993,
+    "error": null
+  },
+  {
+    "id": "online-server-error",
+    "title": "\uC628\uB77C\uC778: PG 500 \u2192 Unknown",
+    "category": "online",
+    "passed": true,
+    "expected": "Unknown",
+    "actual": "Unknown (YH_NO_RESPONSE)",
+    "elapsedMs": 0.7486,
+    "error": null
+  },
+  {
+    "id": "online-decline",
+    "title": "\uC628\uB77C\uC778: \uD55C\uB3C4\uCD08\uACFC \uAC70\uC808",
+    "category": "online",
+    "passed": true,
+    "expected": "Declined",
+    "actual": "Declined (LIMIT)",
+    "elapsedMs": 0.1693,
+    "error": null
+  }
+]

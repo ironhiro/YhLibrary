@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>YhLibrary.Payments</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\YhLibrary.Framing\YhLibrary.Framing.csproj" />
+  </ItemGroup>
+
+</Project>

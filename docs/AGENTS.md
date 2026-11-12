@@ -1,9 +1,14 @@
 # Claude Code 서브에이전트 가이드
 
-이 저장소에는 두 개의 프로젝트 전용 서브에이전트가 정의되어 있습니다. 정의 파일 위치:
+이 저장소에는 프로젝트 전용 서브에이전트가 정의되어 있습니다. 정의 파일 위치:
 
 - `.claude/agents/test-author.md`
 - `.claude/agents/test-reviewer.md`
+- `.claude/agents/demo-verifier.md`
+- `.claude/agents/payments-qa.md` — 결제 모듈 QA (테스트 보강 + 시나리오 매트릭스)
+- `.claude/agents/code-reviewer.md` — 읽기 전용 C# 코드리뷰 (7개 체크리스트, 심각도 등급)
+- `.claude/agents/refactorer.md` — 확정된 지적만 최소 변경으로 반영, 회귀 검증
+- `.claude/workflows/payments-harness.js` — 위 셋을 묶은 하네스 (QA ∥ 리뷰×3 → 반박 검증 → 리팩토링 → 최종 검증)
 
 둘은 짝으로 동작합니다 — `test-author`가 갭을 발견하면, `test-reviewer`가 그 갭이 코드 결함인지 판단해 수정합니다.
 
@@ -141,3 +146,22 @@ Take test-author's "Coverage gaps" for YhLibrary.Native and have test-reviewer f
 | `dotnet test` 권한 거부 | 동일하게 권한 추가. |
 | 테스트는 통과하는데 MSTEST 분석기 경고 | 정보성 경고. `Assert.HasCount` / `Assert.IsGreaterThan` / `Assert.Contains` 등 신형 헬퍼로 교체하면 사라짐. |
 | 매번 실행 시 NuGet 복원 발생 | 정상. `dotnet test`는 의존성 그래프를 검증함. |
+
+---
+
+## 결제 모듈 하네스 (`payments-harness`)
+
+```
+            ┌─ payments-qa ───────────────┐
+시작 ──────┤                              ├─▶ 반박 검증 ─▶ refactorer ─▶ 최종 검증
+            └─ code-reviewer × 3 관점 ────┘     (기각/확정)    (확정분만)     (빌드·테스트·시나리오)
+               · 비동기·자원·동시성
+               · API 설계·검증
+               · 결제 도메인 (Unknown/Failed, 조회 확정, 취소)
+```
+
+- 실행: Claude Code에서 "payments-harness 워크플로 돌려줘" (저장된 workflow 이름으로 호출).
+- 리뷰어는 읽기 전용이라 QA와 동시에 돌아도 빌드가 충돌하지 않는다. `src/`를 고치는 건 refactorer 하나뿐이다.
+- 지적은 반박 검증을 통과한 것만 반영한다. 반영 여부와 기각 사유는 진행 현황 대시보드의 "리뷰 지적"에 남는다.
+- 시나리오 매트릭스는 테스트 툴 헤드리스 모드로 돌린다: `YhPayTestTool.exe --run-scenarios out.json` (실패 시 종료 코드 1).
+- 진행 현황 대시보드 데이터 원본: `docs/payments/dashboard/*.json`.

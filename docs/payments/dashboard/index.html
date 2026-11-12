@@ -1,0 +1,331 @@
+<meta name="dash-one-writer">
+<style>
+  .yp { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+  .yp-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); text-wrap: balance; }
+  .yp-lede { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
+  .yp-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .yp-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+  .yp-kpi { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .yp-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .yp-kpi-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2.1rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .yp-kpi-value small { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
+  .yp-kpi-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .yp-meter { height: 6px; border-radius: 3px; background: var(--cds-chart-grid); overflow: hidden; }
+  .yp-meter > i { display: block; height: 100%; background: var(--color-ok); }
+  .yp-section h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .yp-section > p { margin: 0 0 var(--cds-gap-md); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .yp-pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--cds-gap-sm); }
+  .yp-stage { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: flex; flex-direction: column; gap: 4px; min-width: 0; background: var(--color-bg); }
+  .yp-stage[data-status=done] { border-color: var(--color-ok); }
+  .yp-stage[data-status=in_progress] { border-color: var(--color-warn); }
+  .yp-stage-name { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
+  .yp-stage-who { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); overflow-wrap: anywhere; }
+  .yp-pill { display: inline-flex; align-items: center; gap: 4px; font-size: var(--cds-font-size-caption); padding: 1px 8px; border-radius: 999px; border: 1px solid var(--color-border-line); white-space: nowrap; width: fit-content; }
+  .yp-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-fg-muted); }
+  .yp-pill[data-s=done]::before, .yp-pill[data-s=pass]::before, .yp-pill[data-s=fixed]::before { background: var(--color-ok); }
+  .yp-pill[data-s=in_progress]::before, .yp-pill[data-s=deferred]::before, .yp-pill[data-s=major]::before { background: var(--color-warn); }
+  .yp-pill[data-s=blocked]::before, .yp-pill[data-s=fail]::before, .yp-pill[data-s=critical]::before, .yp-pill[data-s=open]::before { background: var(--color-bad); }
+  .yp-table-wrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .yp-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .yp-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .yp-table td { padding: 7px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .yp-table tr:last-child td { border-bottom: 0; }
+  .yp-table td.yp-mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+  .yp-table td.yp-num { text-align: right; }
+  .yp-area { color: var(--color-fg-muted); white-space: nowrap; }
+  .yp-empty { padding: var(--cds-pad-lg); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .yp-runs { display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-height: 40px; }
+  .yp-run { display: grid; grid-template-columns: minmax(90px, 160px) 1fr auto; gap: var(--cds-gap-sm); align-items: center; font-size: var(--cds-font-size-caption); }
+  .yp-run-bar { height: 12px; border-radius: 3px; background: var(--cds-chart-grid); overflow: hidden; display: flex; }
+  .yp-run-bar > i { display: block; height: 100%; }
+  .yp-run-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .yp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-xl); }
+  .yp-two > * { min-width: 0; }
+  [data-dash-source-state=refreshing] { opacity: .5; }
+</style>
+
+<div class="yp">
+  <header class="yp-head" id="overview">
+    <h1>YhLibrary.Payments 진행 현황</h1>
+    <p class="yp-lede">핵심 작업 <b data-draw="done" data-source="progress" data-field="done" data-row="0">—</b> / <b data-draw="total" data-source="progress" data-field="total" data-row="0">—</b> 완료 · 최근 테스트 <b data-draw="runPassed" data-source="latestRun" data-field="passed" data-row="0">—</b> / <b data-draw="runTotal" data-source="latestRun" data-field="total" data-row="0">—</b> 통과 · 시나리오 <b data-draw="scPassed" data-source="scenarioSummary" data-field="passed" data-row="0">—</b> / <b data-draw="scTotal" data-source="scenarioSummary" data-field="total" data-row="0">—</b> 통과 · 처리 안 된 리뷰 지적 <b data-draw="openFindings" data-source="findingSummary" data-field="open" data-row="0">—</b>건</p>
+  </header>
+
+  <div class="yp-kpis">
+    <div class="yp-kpi" id="kpi-progress">
+      <span class="yp-kpi-label">핵심 작업 완료 (백로그 제외)</span>
+      <span class="yp-kpi-value"><span data-draw="pct" data-source="progress" data-field="pct" data-row="0">—</span><small>%</small></span>
+      <div class="yp-meter" data-draw="progressMeter"></div>
+    </div>
+    <div class="yp-kpi" id="kpi-tests">
+      <span class="yp-kpi-label">단위 테스트 (최근 실행)</span>
+      <span class="yp-kpi-value"><span data-draw="runPassed2" data-source="latestRun" data-field="passed" data-row="0">—</span><small> / <span data-draw="runTotal2" data-source="latestRun" data-field="total" data-row="0">—</span></small></span>
+      <span class="yp-kpi-note" data-draw="runName" data-source="latestRun" data-field="run" data-row="0">—</span>
+    </div>
+    <div class="yp-kpi" id="kpi-scenarios">
+      <span class="yp-kpi-label">결제 흐름 시나리오</span>
+      <span class="yp-kpi-value"><span data-draw="scPassed2" data-source="scenarioSummary" data-field="passed" data-row="0">—</span><small> / <span data-draw="scTotal2" data-source="scenarioSummary" data-field="total" data-row="0">—</span></small></span>
+      <span class="yp-kpi-note">인메모리 단말 · 가상 PG, 헤드리스 실행 결과</span>
+    </div>
+    <div class="yp-kpi" id="kpi-findings">
+      <span class="yp-kpi-label">리뷰 지적 · 보류 (기각 제외)</span>
+      <span class="yp-kpi-value"><span data-draw="openFindings2" data-source="findingSummary" data-field="open" data-row="0">—</span><small> / <span data-draw="findingTotal" data-source="findingSummary" data-field="total" data-row="0">—</span></small></span>
+      <span class="yp-kpi-note">검증에서 기각된 지적은 제외</span>
+    </div>
+  </div>
+
+  <section class="yp-section" id="harness">
+    <h2>하네스 파이프라인</h2>
+    <p>QA와 코드리뷰를 병렬로 돌리고, 지적을 반박 검증한 뒤 확정된 것만 리팩토링하고, 마지막에 전체를 다시 검증한다.</p>
+    <div class="yp-pipeline" data-draw="pipeline" data-source="workstream"></div>
+  </section>
+
+  <section class="yp-section" id="work">
+    <h2>작업 목록</h2>
+    <p>설계부터 백로그까지 전체 작업과 담당 에이전트.</p>
+    <div class="yp-table-wrap">
+      <table class="yp-table" data-source="workstream" data-row-key="order">
+        <thead><tr><th data-field="area">영역</th><th data-field="item">작업</th><th data-field="status">상태</th><th data-field="owner">담당</th></tr></thead>
+        <tbody data-draw="workRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="yp-two">
+    <section class="yp-section" id="runs">
+      <h2>테스트 실행 이력</h2>
+      <p>실행별 단위 테스트 통과 수. 막대 전체 길이가 테스트 총수다.</p>
+      <div class="yp-runs" data-draw="runs" data-source="testruns" role="img" aria-label="실행별 단위 테스트 통과 수"></div>
+    </section>
+
+    <section class="yp-section" id="findings">
+      <h2>리뷰 지적</h2>
+      <p>code-reviewer 세 개 관점과 QA가 의심한 버그를 검증한 결과.</p>
+      <div class="yp-empty" id="findings-empty" hidden>아직 리뷰 결과가 없다. 하네스의 리뷰 단계가 끝나면 여기에 채워진다.</div>
+      <div class="yp-table-wrap" id="findings-table">
+        <table class="yp-table" data-source="findings" data-row-key="id">
+          <thead><tr><th data-field="id">ID</th><th data-field="severity">심각도</th><th data-field="status">처리</th><th data-field="file">위치</th><th data-field="summary">내용</th></tr></thead>
+          <tbody data-draw="findingRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="yp-section" id="scenarios">
+    <h2>시나리오 매트릭스</h2>
+    <p>테스트 툴의 시나리오 화면, ScenarioCatalogTests, QA 하네스가 같은 목록을 쓴다.</p>
+    <div class="yp-table-wrap">
+      <table class="yp-table" data-source="scenarios" data-row-key="id">
+        <thead><tr><th data-field="passed">결과</th><th data-field="category">분류</th><th data-field="id">ID</th><th data-field="title">시나리오</th><th data-field="expected">기대</th><th data-field="actual">실제</th><th data-field="elapsedMs">ms</th></tr></thead>
+        <tbody data-draw="scenarioRows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+  dash.calc('progress', {
+    title: '핵심 작업 진행률',
+    description: '백로그를 뺀 작업 중 완료된 비율',
+    inputs: ['workstream'],
+    fn: (workstream) => {
+      const core = workstream.filter((w) => w.area !== '백로그');
+      const done = core.filter((w) => w.status === 'done').length;
+      return [{ done, total: core.length, pct: core.length ? Math.round((done / core.length) * 100) : 0 }];
+    },
+  });
+
+  dash.calc('latestRun', {
+    title: '최근 테스트 실행',
+    description: '실행 이력 중 순번이 가장 큰 실행',
+    inputs: ['testruns'],
+    fn: (testruns) => {
+      const last = [...testruns].sort((a, b) => b.seq - a.seq)[0];
+      return last ? [{ run: last.run, passed: last.passed, total: last.total }] : [];
+    },
+  });
+
+  dash.calc('scenarioSummary', {
+    title: '시나리오 통과 수',
+    description: '시나리오 결과 중 통과한 개수',
+    inputs: ['scenarios'],
+    fn: (scenarios) => [{ passed: scenarios.filter((s) => s.passed).length, total: scenarios.length }],
+  });
+
+  dash.calc('findingSummary', {
+    title: '리뷰 지적 집계',
+    description: '기각되지 않은 지적 중 처리 안 된 개수',
+    inputs: ['findings'],
+    fn: (findings) => {
+      const live = findings.filter((f) => f.status !== 'rejected');
+      return [{ open: live.filter((f) => f.status === 'open' || f.status === 'deferred').length, total: live.length }];
+    },
+  });
+
+  window.ypStatusLabel = { done: '완료', in_progress: '진행 중', todo: '대기', blocked: '막힘', open: '미처리', fixed: '반영', deferred: '보류', rejected: '기각' };
+
+  window.ypValue = (source, field) => {
+    const d = dash.data(source);
+    return d.status === 'ok' && d.data && d.data[0] ? d.data[0][field] : null;
+  };
+
+  const simple = [
+    ['done', 'progress', 'done'], ['total', 'progress', 'total'], ['pct', 'progress', 'pct'],
+    ['runPassed', 'latestRun', 'passed'], ['runTotal', 'latestRun', 'total'],
+    ['runPassed2', 'latestRun', 'passed'], ['runTotal2', 'latestRun', 'total'], ['runName', 'latestRun', 'run'],
+    ['scPassed', 'scenarioSummary', 'passed'], ['scTotal', 'scenarioSummary', 'total'],
+    ['scPassed2', 'scenarioSummary', 'passed'], ['scTotal2', 'scenarioSummary', 'total'],
+    ['openFindings', 'findingSummary', 'open'], ['openFindings2', 'findingSummary', 'open'], ['findingTotal', 'findingSummary', 'total'],
+  ];
+  simple.forEach(([name, source, field]) => {
+    dash.draw(name, (el) => {
+      const v = window.ypValue(source, field);
+      el.textContent = v === null || v === undefined ? '—' : String(v);
+    });
+  });
+
+  dash.draw('progressMeter', (el) => {
+    const pct = window.ypValue('progress', 'pct') ?? 0;
+    const bar = el.firstElementChild || el.appendChild(document.createElement('i'));
+    bar.style.width = pct + '%';
+  });
+</script>
+
+<script>
+  const pill = (status, label) => {
+    const s = document.createElement('span');
+    s.className = 'yp-pill';
+    s.dataset.s = status;
+    s.textContent = label;
+    return s;
+  };
+
+  const cell = (text, cls) => {
+    const td = document.createElement('td');
+    if (cls) td.className = cls;
+    if (text instanceof Node) td.appendChild(text); else td.textContent = text ?? '';
+    return td;
+  };
+
+  dash.draw('pipeline', (el) => {
+    const d = dash.data('workstream');
+    el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = d.status === 'loading' ? '' : '—'; return; }
+    const stages = [
+      ['QA', (w) => w.item.startsWith('QA')],
+      ['코드리뷰', (w) => w.item.startsWith('코드리뷰')],
+      ['반박 검증', (w) => w.item.includes('반박 검증')],
+      ['리팩토링', (w) => w.item.includes('리팩토링')],
+      ['최종 검증', (w) => w.item.startsWith('최종 검증')],
+    ];
+    stages.forEach(([name, match]) => {
+      const row = d.data.find((w) => w.area === '하네스' && match(w));
+      const box = document.createElement('div');
+      box.className = 'yp-stage';
+      const status = row ? row.status : 'todo';
+      box.dataset.status = status;
+      const title = document.createElement('span');
+      title.className = 'yp-stage-name';
+      title.textContent = name;
+      const who = document.createElement('span');
+      who.className = 'yp-stage-who';
+      who.textContent = row ? row.owner : '';
+      box.append(title, pill(status, window.ypStatusLabel[status] || status), who);
+      if (row) { box.dataset.source = 'workstream'; box.dataset.field = 'status'; box.dataset.where = 'order=' + row.order; }
+      el.appendChild(box);
+    });
+  });
+
+  dash.draw('workRows', (tbody) => {
+    const d = dash.data('workstream');
+    tbody.replaceChildren();
+    if (d.status !== 'ok') return;
+    [...d.data].sort((a, b) => a.order - b.order).forEach((w) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = String(w.order);
+      tr.append(
+        cell(w.area, 'yp-area'),
+        cell(w.item),
+        cell(pill(w.status, window.ypStatusLabel[w.status] || w.status)),
+        cell(w.owner || '—', 'yp-area'),
+      );
+      tbody.appendChild(tr);
+    });
+  });
+
+  dash.draw('runs', (el) => {
+    const d = dash.data('testruns');
+    el.replaceChildren();
+    if (d.status !== 'ok') { if (d.status === 'error') el.textContent = '불러오지 못했다'; return; }
+    [...d.data].sort((a, b) => a.seq - b.seq).forEach((r) => {
+      const row = document.createElement('div');
+      row.className = 'yp-run';
+      const label = document.createElement('span');
+      label.textContent = r.run;
+      const bar = document.createElement('div');
+      bar.className = 'yp-run-bar';
+      const maxTotal = Math.max(...d.data.map((x) => x.total || 0), 1);
+      const pass = document.createElement('i');
+      pass.style.width = ((r.passed / maxTotal) * 100) + '%';
+      pass.style.background = dash.colors[0];
+      const fail = document.createElement('i');
+      fail.style.width = (((r.total - r.passed) / maxTotal) * 100) + '%';
+      fail.style.background = 'var(--cds-chart-status-critical)';
+      bar.append(pass, fail);
+      const num = document.createElement('span');
+      num.className = 'yp-run-num';
+      num.textContent = r.passed + ' / ' + r.total;
+      num.dataset.source = 'testruns'; num.dataset.field = 'passed'; num.dataset.where = 'seq=' + r.seq;
+      row.append(label, bar, num);
+      el.appendChild(row);
+    });
+  });
+
+  dash.onData(() => {
+    const d = dash.data('findings');
+    const empty = d.status === 'ok' && d.data.length === 0;
+    document.querySelectorAll('#findings-empty').forEach((el) => { el.hidden = !empty; });
+    document.querySelectorAll('#findings-table').forEach((el) => { el.hidden = empty; });
+  });
+
+  dash.draw('findingRows', (tbody) => {
+    const d = dash.data('findings');
+    tbody.replaceChildren();
+    if (d.status !== 'ok') return;
+    const rank = { critical: 0, major: 1, minor: 2 };
+    const statusRank = { open: 0, deferred: 1, fixed: 2, rejected: 3 };
+    [...d.data]
+      .sort((a, b) => (statusRank[a.status] - statusRank[b.status]) || (rank[a.severity] - rank[b.severity]))
+      .forEach((f) => {
+        const tr = document.createElement('tr');
+        tr.dataset.key = f.id;
+        tr.append(
+          cell(f.id, 'yp-mono'),
+          cell(pill(f.severity, f.severity)),
+          cell(pill(f.status, window.ypStatusLabel[f.status] || f.status)),
+          cell(f.file + (f.line ? ':' + f.line : ''), 'yp-mono'),
+          cell(f.summary),
+        );
+        tbody.appendChild(tr);
+      });
+  });
+
+  dash.draw('scenarioRows', (tbody) => {
+    const d = dash.data('scenarios');
+    tbody.replaceChildren();
+    if (d.status !== 'ok') return;
+    d.data.forEach((s) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = s.id;
+      tr.append(
+        cell(pill(s.passed ? 'pass' : 'fail', s.passed ? '통과' : '실패')),
+        cell(s.category, 'yp-area'),
+        cell(s.id, 'yp-mono'),
+        cell(s.title),
+        cell(s.expected),
+        cell(s.actual),
+        cell(Math.round(s.elapsedMs), 'yp-num'),
+      );
+      tbody.appendChild(tr);
+    });
+  });
+</script>
