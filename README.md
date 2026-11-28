@@ -108,7 +108,7 @@ dotnet run --project samples/YhLibrary.WpfDemo
 | `.env`, `.env.local`, `.env.*.local` | 모든 dotenv 로컬 override |
 | `secrets/`, `secrets.local.*` | 시크릿 디렉터리 / 파일 |
 | `*.local.json`, `*.local.env`, `*.Secrets.cs` | 일반 로컬 시크릿 패턴 |
-| `.claude/` | Claude Code 개인 설정/에이전트 (개인 도구 — 저장소에 포함하지 않음) |
+| `.claude/*` | Claude Code 개인 설정 (`agents/`, `workflows/` 하네스 정의만 저장소에 포함) |
 | `bin/`, `obj/`, `[Ll]ogs/`, `.vs/`, `.idea/` | 빌드/IDE 산출물 |
 
 새 시크릿이 필요한 모듈을 추가하면 위 패턴 중 하나에 맞춰 파일 이름을 짓거나, `.gitignore` 에 새 항목을 추가하세요.
@@ -155,4 +155,22 @@ dotnet run --project samples/YhLibrary.WpfDemo
 
 ## 라이선스
 
-개인 프로젝트, 라이선스 미지정.
+[MIT License](LICENSE) © 2026 ironhiro
+
+의존 NuGet 패키지는 모두 MIT 또는 Apache-2.0 입니다 (protobuf-net · Grpc.* · Serilog = Apache-2.0, 나머지 MIT).
+
+## 외주 프로젝트에서 사용하기
+
+소스 경로 참조(`ProjectReference`) 대신 **버전 고정된 NuGet 패키지**로 참조합니다 — 납품받은 고객이 YhLibrary 소스 없이도 빌드할 수 있어야 하기 때문입니다.
+
+```bash
+# 1) 패키지 생성 (src/ 라이브러리만 패키징됨)
+dotnet pack -c Release -o ./artifacts
+
+# 2) 고객 저장소에 로컬 피드로 동봉: <고객repo>/packages/ 에 필요한 .nupkg 복사 후 nuget.config
+#    <add key="local" value="./packages" />
+# 3) 고객 csproj
+#    <PackageReference Include="YhLibrary.Serial" Version="0.1.0" />
+```
+
+납품 계약에는 "YhLibrary 는 수행사가 사전에 보유한 MIT 라이선스 오픈소스이며, 납품물에는 사용권만 포함된다"는 취지의 조항을 넣습니다.
