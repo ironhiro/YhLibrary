@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option csharp_namespace = "YhLibrary.Payments.TestTool.Protos";
+
+package sim;
+
+// 테스트 툴의 gRPC 시나리오 전용 서비스. name 값으로 서버 동작을 고른다:
+//   "slow:<ms>"     지정 시간 지연 후 응답 (deadline 검증)
+//   "flaky:<key>:<n>" 같은 key로 n번째 호출까지 Unavailable (재시도 검증)
+//   "whoami"        받은 authorization 헤더를 그대로 돌려줌
+service SimGreeter {
+  rpc SayHello (HelloRequest) returns (HelloReply);
+  rpc SayHellos (HelloRequest) returns (stream HelloReply);
+}
+
+message HelloRequest {
+  string name = 1;
+  int32 count = 2;
+}
+
+message HelloReply {
+  string message = 1;
+  int32 attempt = 2;
+}

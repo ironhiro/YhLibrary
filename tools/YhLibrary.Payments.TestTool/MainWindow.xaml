@@ -3,7 +3,7 @@
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
                  xmlns:pages="clr-namespace:YhLibrary.Payments.TestTool.Pages"
-                 Title="YhPay Test Tool"
+                 Title="YhLibrary Test Tool"
                  Width="1320" Height="860" MinWidth="980" MinHeight="640"
                  ExtendsContentIntoTitleBar="True"
                  WindowBackdropType="Mica"
@@ -15,7 +15,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0" Title="YhPay Test Tool · YhLibrary.Payments" />
+        <ui:TitleBar Grid.Row="0" Title="YhLibrary Test Tool · 결제 + 장비 통신 가상 시뮬레이터" />
 
         <ui:NavigationView x:Name="RootNavigation"
                            Grid.Row="1"
@@ -26,6 +26,7 @@
             <ui:NavigationView.MenuItems>
                 <ui:NavigationViewItem Content="결제 콘솔" TargetPageType="{x:Type pages:PaymentPage}" Icon="{ui:SymbolIcon Payment24}" />
                 <ui:NavigationViewItem Content="단말기 시뮬레이터" TargetPageType="{x:Type pages:SimulatorPage}" Icon="{ui:SymbolIcon DeveloperBoard24}" />
+                <ui:NavigationViewItem Content="MDB 시뮬레이터" TargetPageType="{x:Type pages:MdbSimulatorPage}" Icon="{ui:SymbolIcon PlugConnected24}" />
                 <ui:NavigationViewItem Content="시나리오" TargetPageType="{x:Type pages:ScenariosPage}" Icon="{ui:SymbolIcon Beaker24}" />
             </ui:NavigationView.MenuItems>
             <ui:NavigationView.FooterMenuItems>

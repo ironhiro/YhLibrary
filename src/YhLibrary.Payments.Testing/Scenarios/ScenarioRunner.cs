@@ -17,7 +17,14 @@ public sealed record ScenarioResult(
     string Expected,
     string Actual,
     double ElapsedMs,
-    string? Error = null);
+    string? Error = null,
+    bool Skipped = false);
+
+/// <summary>
+/// 환경이 갖춰지지 않아 시나리오를 돌릴 수 없을 때 던진다 (예: 가상 COM 포트 쌍이 없음).
+/// 실패가 아니라 건너뜀으로 기록되고, 헤드리스 종료 코드에 영향을 주지 않는다.
+/// </summary>
+public sealed class ScenarioSkippedException(string reason) : Exception(reason);
 
 /// <summary>시뮬레이터 환경 하나: 가상 단말기 + 가상 PG + 그걸 쓰는 레지스트리.</summary>
 public sealed class SimulatorEnvironment : IAsyncDisposable
@@ -117,6 +124,10 @@ public static class ScenarioCatalog
             {
                 var (passed, expected, actual) = await scenario.Run(cancellationToken);
                 result = new ScenarioResult(scenario.Id, scenario.Title, scenario.Category, passed, expected, actual, sw.Elapsed.TotalMilliseconds);
+            }
+            catch (ScenarioSkippedException skip)
+            {
+                result = new ScenarioResult(scenario.Id, scenario.Title, scenario.Category, true, "-", $"건너뜀: {skip.Message}", sw.Elapsed.TotalMilliseconds, Skipped: true);
             }
             catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
             {

@@ -29,7 +29,7 @@ Priorities, in order:
 ```
 dotnet test tests/YhLibrary.Payments.Tests/YhLibrary.Payments.Tests.csproj --nologo
 dotnet build tools/YhLibrary.Payments.TestTool/YhLibrary.Payments.TestTool.csproj --nologo
-tools/YhLibrary.Payments.TestTool/bin/Debug/net10.0-windows/YhPayTestTool.exe --run-scenarios <scratch>/scenarios.json   (exit 0 = all pass)
+tools/YhLibrary.Payments.TestTool/bin/Debug/net10.0-windows/YhPayTestTool.exe --run-scenarios <scratch>/scenarios.json --suite payments   (exit 0 = all pass)
 ```
 
 Run each test 3 times if it touches threads or timeouts; a test that fails once in three is flaky and must be fixed, not ignored.

@@ -18,12 +18,13 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <TextBlock Style="{StaticResource SectionTitle}" Text="결제 흐름 회귀 시나리오" />
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="통합 회귀 시나리오 · 결제 + 라이브러리 전 모듈" />
                     <TextBlock Style="{StaticResource Caption}"
-                               Text="ScenarioCatalog의 시나리오를 인메모리 단말·가상 PG로 돌린다. 단위 테스트(ScenarioCatalogTests)와 QA 하네스가 같은 목록을 쓴다. 헤드리스 실행: YhPayTestTool.exe --run-scenarios out.json" />
+                               Text="결제는 인메모리 단말·가상 PG, 장비 통신은 인메모리 스트림·가상 MDB 버스·루프백 TCP/UDP·루프백 HTTP/gRPC 서버로 돌린다. 실제 장비 없이 전부 실행된다 (시리얼 루프백만 YH_SERIAL_LOOPBACK=COMx,COMy 필요). 헤드리스: YhPayTestTool.exe --run-scenarios out.json --suite all|payments|library|&lt;모듈&gt;" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <ui:Button x:Name="RunButton" Appearance="Primary" Icon="{ui:SymbolIcon Play24}" Content="전체 실행" Click="OnRun" />
+                    <ComboBox x:Name="SuiteBox" MinWidth="170" Margin="0,0,8,0" SelectionChanged="OnSuiteChanged" />
+                    <ui:Button x:Name="RunButton" Appearance="Primary" Icon="{ui:SymbolIcon Play24}" Content="목록 실행" Click="OnRun" />
                     <ui:Button x:Name="RunSelectedButton" Margin="8,0,0,0" Icon="{ui:SymbolIcon Play24}" Content="선택 실행" Click="OnRunSelected" />
                     <ui:Button x:Name="ExportButton" Margin="8,0,0,0" Icon="{ui:SymbolIcon Save24}" Content="JSON 내보내기" IsEnabled="False" Click="OnExport" />
                 </StackPanel>

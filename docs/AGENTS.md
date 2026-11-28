@@ -163,5 +163,5 @@ Take test-author's "Coverage gaps" for YhLibrary.Native and have test-reviewer f
 - 실행: Claude Code에서 "payments-harness 워크플로 돌려줘" (저장된 workflow 이름으로 호출).
 - 리뷰어는 읽기 전용이라 QA와 동시에 돌아도 빌드가 충돌하지 않는다. `src/`를 고치는 건 refactorer 하나뿐이다.
 - 지적은 반박 검증을 통과한 것만 반영한다. 반영 여부와 기각 사유는 진행 현황 대시보드의 "리뷰 지적"에 남는다.
-- 시나리오 매트릭스는 테스트 툴 헤드리스 모드로 돌린다: `YhPayTestTool.exe --run-scenarios out.json` (실패 시 종료 코드 1).
+- 시나리오 매트릭스는 테스트 툴 헤드리스 모드로 돌린다: `YhPayTestTool.exe --run-scenarios out.json --suite payments` (실패 시 종료 코드 1). 라이브러리 전 모듈은 `--suite library`, 전부는 `--suite all`(기본값).
 - 진행 현황 대시보드 데이터 원본: `docs/payments/dashboard/*.json`.

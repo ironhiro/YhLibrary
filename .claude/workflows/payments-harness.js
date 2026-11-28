@@ -98,7 +98,7 @@ if (confirmed.length > 0) {
 
 phase('Final')
 const final = await agent(
-  `Final verification for the YhLibrary repo at ${ROOT}. Do not edit any files. 1) dotnet build YhLibrary.slnx --nologo and count warnings for the Payments projects and the TestTool (report total warnings in those projects). 2) Run dotnet test for tests/YhLibrary.Payments.Tests and also tests/YhLibrary.Framing.Tests (regression check), each with its csproj path. 3) Run tools/YhLibrary.Payments.TestTool/bin/Debug/net10.0-windows/YhPayTestTool.exe --run-scenarios "${SCRATCH}\\scenario-results.json" and wait for it (PowerShell: Start-Process -Wait -PassThru), read the JSON and count passed. Report scenarioJsonPath as that full path. Put anything surprising in notes.`,
+  `Final verification for the YhLibrary repo at ${ROOT}. Do not edit any files. 1) dotnet build YhLibrary.slnx --nologo and count warnings for the Payments projects and the TestTool (report total warnings in those projects). 2) Run dotnet test for tests/YhLibrary.Payments.Tests and also tests/YhLibrary.Framing.Tests (regression check), each with its csproj path. 3) Run tools/YhLibrary.Payments.TestTool/bin/Debug/net10.0-windows/YhPayTestTool.exe --run-scenarios "${SCRATCH}\\scenario-results.json" --suite payments and wait for it (PowerShell: Start-Process -Wait -PassThru), read the JSON and count passed. Report scenarioJsonPath as that full path. Put anything surprising in notes.`,
   { label: 'final:verify', phase: 'Final', schema: FINAL_SCHEMA })
 
 return { qa, findings: all.map(f => ({ ...f, verdict: byId[f.id] || null })), refactor, final }
