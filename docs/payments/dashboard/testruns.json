@@ -1,0 +1,32 @@
+[
+ {
+  "seq": 1,
+  "run": "초기 구현",
+  "project": "YhLibrary.Payments.Tests",
+  "passed": 22,
+  "total": 22,
+  "scenariosPassed": 14,
+  "scenariosTotal": 14,
+  "at": "2026-11-12T20:05:00Z"
+ },
+ {
+  "seq": 2,
+  "run": "QA 보강 (리팩토링 전)",
+  "project": "YhLibrary.Payments.Tests",
+  "passed": 155,
+  "total": 159,
+  "scenariosPassed": 14,
+  "scenariosTotal": 14,
+  "at": "2026-11-12T20:30:00Z"
+ },
+ {
+  "seq": 3,
+  "run": "리팩토링 후 최종",
+  "project": "YhLibrary.Payments.Tests",
+  "passed": 159,
+  "total": 159,
+  "scenariosPassed": 14,
+  "scenariosTotal": 14,
+  "at": "2026-11-12T20:45:00Z"
+ }
+]

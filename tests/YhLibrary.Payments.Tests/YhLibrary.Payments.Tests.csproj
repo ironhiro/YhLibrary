@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\YhLibrary.Payments\YhLibrary.Payments.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Payments.Testing\YhLibrary.Payments.Testing.csproj" />
+  </ItemGroup>
+
+</Project>

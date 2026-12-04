@@ -1,0 +1,170 @@
+[
+ {
+  "order": 1,
+  "area": "설계",
+  "item": "2계층 인터페이스 (결제사 / 결제수단) — Payments.Abstractions",
+  "status": "done",
+  "owner": "main"
+ },
+ {
+  "order": 2,
+  "area": "구현",
+  "item": "채널: Serial · TCP · Delegate(인메모리) · HTTP + ChannelFactory",
+  "status": "done",
+  "owner": "main"
+ },
+ {
+  "order": 3,
+  "area": "구현",
+  "item": "PaymentProcessor: Failed/Unknown 분류 + 자동 조회 확정",
+  "status": "done",
+  "owner": "main"
+ },
+ {
+  "order": 4,
+  "area": "구현",
+  "item": "PaymentRegistryBuilder + JSON 설정 (빌드 시 구성 검증)",
+  "status": "done",
+  "owner": "main"
+ },
+ {
+  "order": 5,
+  "area": "테스트 지원",
+  "item": "FakeVan 단말 시뮬레이터 + 가상 VAN 결제사",
+  "status": "done",
+  "owner": "main"
+ },
+ {
+  "order": 6,
+  "area": "테스트 지원",
+  "item": "FakePg 온라인 PG (RequiresAction 흐름)",
+  "status": "done",
+  "owner": "main"
+ },
+ {
+  "order": 7,
+  "area": "테스트 지원",
+  "item": "회귀 시나리오 카탈로그 (14개)",
+  "status": "done",
+  "owner": "main"
+ },
+ {
+  "order": 8,
+  "area": "테스트 툴",
+  "item": "WPF UI 테스트 툴: 결제 콘솔 · 단말 시뮬레이터 · 시나리오",
+  "status": "done",
+  "owner": "main"
+ },
+ {
+  "order": 9,
+  "area": "테스트 툴",
+  "item": "헤드리스 모드 --run-scenarios (CI·하네스용)",
+  "status": "done",
+  "owner": "main"
+ },
+ {
+  "order": 10,
+  "area": "하네스",
+  "item": "에이전트 정의: payments-qa · code-reviewer · refactorer",
+  "status": "done",
+  "owner": "main"
+ },
+ {
+  "order": 11,
+  "area": "하네스",
+  "item": "QA: 단위 테스트 보강 + 시나리오 매트릭스",
+  "status": "done",
+  "owner": "payments-qa"
+ },
+ {
+  "order": 12,
+  "area": "하네스",
+  "item": "코드리뷰 (비동기·자원 / API 설계 / 결제 도메인)",
+  "status": "done",
+  "owner": "code-reviewer ×3"
+ },
+ {
+  "order": 13,
+  "area": "하네스",
+  "item": "지적사항 반박 검증",
+  "status": "done",
+  "owner": "verifier"
+ },
+ {
+  "order": 14,
+  "area": "하네스",
+  "item": "확정 지적사항 리팩토링",
+  "status": "done",
+  "owner": "refactorer"
+ },
+ {
+  "order": 15,
+  "area": "하네스",
+  "item": "최종 검증 (전체 빌드 · 테스트 · 시나리오)",
+  "status": "done",
+  "owner": "final"
+ },
+ {
+  "order": 16,
+  "area": "백로그",
+  "item": "MDB 현금(지폐·동전) 채널 + CashProvider — 코덱 없는 장비 모델 (R17)",
+  "status": "todo",
+  "owner": ""
+ },
+ {
+  "order": 17,
+  "area": "백로그",
+  "item": "온라인 2단계 결제 Confirm 계약 (R34)",
+  "status": "todo",
+  "owner": ""
+ },
+ {
+  "order": 18,
+  "area": "백로그",
+  "item": "OrderId 기반 중복 결제 방지 (R31)",
+  "status": "todo",
+  "owner": ""
+ },
+ {
+  "order": 19,
+  "area": "백로그",
+  "item": "취소 Unknown 정리: CancelRequest에 OrderId + 취소 조회 (R35)",
+  "status": "todo",
+  "owner": ""
+ },
+ {
+  "order": 20,
+  "area": "백로그",
+  "item": "채널 종류 JSON 확장 지점 + 설정값 검증 (R18·R21)",
+  "status": "todo",
+  "owner": ""
+ },
+ {
+  "order": 21,
+  "area": "백로그",
+  "item": "실제 결제사 패키지 (KICC · NICE · 토스 등)",
+  "status": "todo",
+  "owner": ""
+ },
+ {
+  "order": 22,
+  "area": "백로그",
+  "item": "DI 확장 패키지 (services.AddPayments)",
+  "status": "todo",
+  "owner": ""
+ },
+ {
+  "order": 23,
+  "area": "백로그",
+  "item": "XAML Converter · Behavior 공통 라이브러리",
+  "status": "todo",
+  "owner": ""
+ },
+ {
+  "order": 24,
+  "area": "백로그",
+  "item": "MANUAL.md / README 결제 모듈 문서화",
+  "status": "todo",
+  "owner": ""
+ }
+]

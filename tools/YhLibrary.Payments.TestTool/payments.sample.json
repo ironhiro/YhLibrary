@@ -1,0 +1,14 @@
+{
+  // 테스트 툴 "설정 파일" 모드 예시. 시뮬레이터 페이지에서 TCP 단말기(9100)를 띄운 뒤 불러오면 바로 결제된다.
+  // 실제 장비는 tcp → serial 로 바꾸고 portName/baudRate 만 맞추면 된다.
+  "region": "KR",
+  "channels": [
+    { "type": "tcp", "name": "terminal", "host": "127.0.0.1", "port": 9100 }
+    // { "type": "serial", "name": "terminal", "port": { "portName": "COM3", "baudRate": 115200 } }
+  ],
+  "methods": [
+    { "method": "card", "provider": "fakevan", "channel": "terminal" },
+    { "method": "qr", "provider": "fakevan", "channel": "terminal" }
+  ],
+  "processor": { "queryOnUnknown": true }
+}

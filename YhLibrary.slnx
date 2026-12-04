@@ -8,10 +8,16 @@
     <Project Path="src/YhLibrary.Http/YhLibrary.Http.csproj" />
     <Project Path="src/YhLibrary.Mdb/YhLibrary.Mdb.csproj" />
     <Project Path="src/YhLibrary.Native/YhLibrary.Native.csproj" />
+    <Project Path="src/YhLibrary.Payments.Abstractions/YhLibrary.Payments.Abstractions.csproj" />
+    <Project Path="src/YhLibrary.Payments/YhLibrary.Payments.csproj" />
+    <Project Path="src/YhLibrary.Payments.Testing/YhLibrary.Payments.Testing.csproj" />
     <Project Path="src/YhLibrary.Serial/YhLibrary.Serial.csproj" />
     <Project Path="src/YhLibrary.Serialization/YhLibrary.Serialization.csproj" />
     <Project Path="src/YhLibrary.Shared/YhLibrary.Shared.csproj" />
     <Project Path="src/YhLibrary.Sockets/YhLibrary.Sockets.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/YhLibrary.Payments.TestTool/YhLibrary.Payments.TestTool.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/YhLibrary.Framing.Tests/YhLibrary.Framing.Tests.csproj" />
@@ -19,6 +25,7 @@
     <Project Path="tests/YhLibrary.Http.Tests/YhLibrary.Http.Tests.csproj" />
     <Project Path="tests/YhLibrary.Mdb.Tests/YhLibrary.Mdb.Tests.csproj" />
     <Project Path="tests/YhLibrary.Native.Tests/YhLibrary.Native.Tests.csproj" />
+    <Project Path="tests/YhLibrary.Payments.Tests/YhLibrary.Payments.Tests.csproj" />
     <Project Path="tests/YhLibrary.Serialization.Tests/YhLibrary.Serialization.Tests.csproj" />
     <Project Path="tests/YhLibrary.Sockets.Tests/YhLibrary.Sockets.Tests.csproj" />
   </Folder>

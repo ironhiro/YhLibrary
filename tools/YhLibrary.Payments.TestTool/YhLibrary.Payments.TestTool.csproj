@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>YhPayTestTool</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\YhLibrary.Payments\YhLibrary.Payments.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Payments.Testing\YhLibrary.Payments.Testing.csproj" />
+    <!-- 라이브러리 전체 시뮬레이션 (Library/ 시나리오, MDB 시뮬레이터) -->
+    <ProjectReference Include="..\..\src\YhLibrary.Framing\YhLibrary.Framing.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Sockets\YhLibrary.Sockets.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Serial\YhLibrary.Serial.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Mdb\YhLibrary.Mdb.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Serialization\YhLibrary.Serialization.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Http\YhLibrary.Http.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Grpc\YhLibrary.Grpc.csproj" />
+    <ProjectReference Include="..\..\src\YhLibrary.Native\YhLibrary.Native.csproj" />
+  </ItemGroup>
+
+  <!-- HTTP / gRPC 시나리오용 루프백 Kestrel 서버 -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WPF-UI" />
+    <PackageReference Include="Grpc.AspNetCore" />
+    <PackageReference Include="Grpc.Net.Client" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="Protos\sim_greeter.proto" GrpcServices="Both" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="payments.sample.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\YhLibrary.Payments.Abstractions\YhLibrary.Payments.Abstractions.csproj" />
+    <ProjectReference Include="..\YhLibrary.Framing\YhLibrary.Framing.csproj" />
+    <ProjectReference Include="..\YhLibrary.Serial\YhLibrary.Serial.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="YhLibrary.Payments.Tests" />
+  </ItemGroup>
+
+</Project>

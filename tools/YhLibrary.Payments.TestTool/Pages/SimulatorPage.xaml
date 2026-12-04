@@ -1,0 +1,93 @@
+<Page x:Class="YhLibrary.Payments.TestTool.Pages.SimulatorPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="단말기 시뮬레이터">
+    <Grid Margin="24,12,24,24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="340" />
+            <ColumnDefinition Width="20" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <ui:Card Padding="16">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SectionTitle}" Text="가상 결제 단말 (TCP)" />
+                        <TextBlock Style="{StaticResource Caption}"
+                                   Text="FakeVan 전문을 말하는 단말기를 127.0.0.1에 띄운다. 결제 콘솔에서 'TCP 단말기'로 붙거나, 다른 PC의 앱을 이 포트로 향하게 해서 시험한다." />
+
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="포트" />
+                        <ui:NumberBox x:Name="PortBox" Value="9100" Minimum="1" Maximum="65535" MaxDecimalPlaces="0" SpinButtonPlacementMode="Hidden" />
+
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="응답 동작" />
+                        <ComboBox x:Name="BehaviorBox" SelectedIndex="0" SelectionChanged="OnOptionsChanged">
+                            <ComboBoxItem Content="금액 끝자리 규칙" />
+                            <ComboBoxItem Content="항상 승인" />
+                            <ComboBoxItem Content="항상 거절 (51)" />
+                            <ComboBoxItem Content="승인 후 응답 유실" />
+                            <ComboBoxItem Content="무응답" />
+                            <ComboBoxItem Content="깨진 프레임" />
+                        </ComboBox>
+
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="진행 프레임 수 (WAIT)" />
+                        <ui:NumberBox x:Name="ProgressBox" Value="1" Minimum="0" Maximum="10" MaxDecimalPlaces="0" ValueChanged="OnNumberChanged" />
+
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="응답 지연 (ms)" />
+                        <ui:NumberBox x:Name="DelayBox" Value="300" Minimum="0" Maximum="60000" SmallChange="100" MaxDecimalPlaces="0" ValueChanged="OnNumberChanged" />
+                        <TextBlock Style="{StaticResource Caption}" Margin="0,6,0,0" Text="동작·지연은 실행 중에도 바로 반영된다. 지연을 클라이언트 타임아웃보다 길게 하면 Unknown을 재현할 수 있다." />
+
+                        <StackPanel Margin="0,16,0,0" Orientation="Horizontal">
+                            <ui:Button x:Name="StartButton" Appearance="Primary" Icon="{ui:SymbolIcon Play24}" Content="시작" Click="OnStart" />
+                            <ui:Button x:Name="StopButton" Margin="8,0,0,0" Icon="{ui:SymbolIcon Stop24}" Content="중지" IsEnabled="False" Click="OnStop" />
+                        </StackPanel>
+
+                        <ui:InfoBar x:Name="StatusInfo" Margin="0,12,0,0" IsOpen="True" IsClosable="False" Severity="Informational" Title="중지됨" Message="" />
+                    </StackPanel>
+                </ui:Card>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                <ui:Button DockPanel.Dock="Right" Icon="{ui:SymbolIcon Delete24}" Content="원장 비우기" Click="OnClearLedger" />
+                <TextBlock Style="{StaticResource SectionTitle}" VerticalAlignment="Center" Margin="0" Text="단말 거래 원장" />
+            </DockPanel>
+            <ui:DataGrid x:Name="LedgerGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" CanUserAddRows="False" GridLinesVisibility="None">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="시각" Binding="{Binding At, StringFormat=HH:mm:ss}" />
+                    <DataGridTextColumn Header="주문" Binding="{Binding OrderId}" FontFamily="{StaticResource MonoFont}" />
+                    <DataGridTextColumn Header="거래번호" Binding="{Binding TransactionId}" FontFamily="{StaticResource MonoFont}" />
+                    <DataGridTextColumn Header="승인번호" Binding="{Binding ApprovalNumber}" FontFamily="{StaticResource MonoFont}" />
+                    <DataGridTextColumn Header="금액" Binding="{Binding Amount}" />
+                    <DataGridTextColumn Header="수단" Binding="{Binding Method}" />
+                    <DataGridCheckBoxColumn Header="취소됨" Binding="{Binding Cancelled, Mode=OneWay}" />
+                </DataGrid.Columns>
+            </ui:DataGrid>
+
+            <DockPanel Grid.Row="2" Margin="0,16,0,8">
+                <ui:Button DockPanel.Dock="Right" Icon="{ui:SymbolIcon Delete24}" Content="지우기" Click="OnClearLog" />
+                <TextBlock Style="{StaticResource SectionTitle}" VerticalAlignment="Center" Margin="0" Text="단말 측 송수신 로그" />
+            </DockPanel>
+            <ui:ListView x:Name="LogList" Grid.Row="3" FontFamily="{StaticResource MonoFont}" FontSize="12">
+                <ui:ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Width="96" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding At, StringFormat=HH:mm:ss.fff}" />
+                            <TextBlock Width="32" Text="{Binding Direction}" />
+                            <TextBlock Text="{Binding Frame}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ui:ListView.ItemTemplate>
+            </ui:ListView>
+        </Grid>
+    </Grid>
+</Page>

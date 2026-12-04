@@ -7,6 +7,26 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
 
+  <!-- NuGet 패키지 메타데이터 (src/ 라이브러리 공통) -->
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <Authors>ironhiro</Authors>
+    <Copyright>Copyright (c) 2026 ironhiro</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/ironhiro/YhLibrary</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ironhiro/YhLibrary</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- src/ 아래 라이브러리만 패키징. tests / samples / tools 는 제외 -->
+    <IsPackable>false</IsPackable>
+    <IsPackable Condition="$(MSBuildProjectDirectory.Replace('\', '/').Contains('/src/'))">true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)LICENSE" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
   <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
     <PackageReference Include="MSTest" />
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />

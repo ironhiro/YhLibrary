@@ -1,0 +1,60 @@
+<Page x:Class="YhLibrary.Payments.TestTool.Pages.ScenariosPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="시나리오">
+    <Grid Margin="24,12,24,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ui:Card Grid.Row="0" Padding="16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="통합 회귀 시나리오 · 결제 + 라이브러리 전 모듈" />
+                    <TextBlock Style="{StaticResource Caption}"
+                               Text="결제는 인메모리 단말·가상 PG, 장비 통신은 인메모리 스트림·가상 MDB 버스·루프백 TCP/UDP·루프백 HTTP/gRPC 서버로 돌린다. 실제 장비 없이 전부 실행된다 (시리얼 루프백만 YH_SERIAL_LOOPBACK=COMx,COMy 필요). 헤드리스: YhPayTestTool.exe --run-scenarios out.json --suite all|payments|library|&lt;모듈&gt;" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ComboBox x:Name="SuiteBox" MinWidth="170" Margin="0,0,8,0" SelectionChanged="OnSuiteChanged" />
+                    <ui:Button x:Name="RunButton" Appearance="Primary" Icon="{ui:SymbolIcon Play24}" Content="목록 실행" Click="OnRun" />
+                    <ui:Button x:Name="RunSelectedButton" Margin="8,0,0,0" Icon="{ui:SymbolIcon Play24}" Content="선택 실행" Click="OnRunSelected" />
+                    <ui:Button x:Name="ExportButton" Margin="8,0,0,0" Icon="{ui:SymbolIcon Save24}" Content="JSON 내보내기" IsEnabled="False" Click="OnExport" />
+                </StackPanel>
+            </Grid>
+        </ui:Card>
+
+        <Grid Grid.Row="1" Margin="0,12,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="SummaryText" Style="{StaticResource SectionTitle}" Margin="0" VerticalAlignment="Center" Text="아직 실행 안 함" />
+            <ProgressBar x:Name="RunProgress" Grid.Column="2" Height="4" VerticalAlignment="Center" Minimum="0" />
+        </Grid>
+
+        <ui:DataGrid x:Name="ScenarioGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                     CanUserAddRows="False" SelectionMode="Extended" GridLinesVisibility="None" SelectionChanged="OnSelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="결과" Binding="{Binding Verdict}" FontWeight="SemiBold" />
+                <DataGridTextColumn Header="분류" Binding="{Binding Category}" />
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" FontFamily="{StaticResource MonoFont}" />
+                <DataGridTextColumn Header="시나리오" Binding="{Binding Title}" Width="2*" />
+                <DataGridTextColumn Header="기대" Binding="{Binding Expected}" Width="1.5*" />
+                <DataGridTextColumn Header="실제" Binding="{Binding Actual}" Width="1.5*" />
+                <DataGridTextColumn Header="ms" Binding="{Binding Elapsed}" />
+            </DataGrid.Columns>
+        </ui:DataGrid>
+
+        <ui:TextBox x:Name="ErrorBox" Grid.Row="3" Margin="0,8,0,0" MaxHeight="160" IsReadOnly="True" TextWrapping="Wrap"
+                    VerticalScrollBarVisibility="Auto" FontFamily="{StaticResource MonoFont}" FontSize="11" Visibility="Collapsed" />
+    </Grid>
+</Page>
