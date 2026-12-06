@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- WPF 공용 조각: 변환기, 움직임(애니메이션)·부착 동작, 페이지 전환 컨트롤, 전역 단축키, 맨 앞 창 감시, 이미지 읽기 -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>YhLibrary.Wpf</RootNamespace>
+  </PropertyGroup>
+
+</Project>

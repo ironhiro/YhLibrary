@@ -12,6 +12,7 @@
     <Project Path="src/YhLibrary.Serialization/YhLibrary.Serialization.csproj" />
     <Project Path="src/YhLibrary.Shared/YhLibrary.Shared.csproj" />
     <Project Path="src/YhLibrary.Sockets/YhLibrary.Sockets.csproj" />
+    <Project Path="src/YhLibrary.Wpf/YhLibrary.Wpf.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/YhLibrary.Framing.Tests/YhLibrary.Framing.Tests.csproj" />
@@ -21,5 +22,6 @@
     <Project Path="tests/YhLibrary.Native.Tests/YhLibrary.Native.Tests.csproj" />
     <Project Path="tests/YhLibrary.Serialization.Tests/YhLibrary.Serialization.Tests.csproj" />
     <Project Path="tests/YhLibrary.Sockets.Tests/YhLibrary.Sockets.Tests.csproj" />
+    <Project Path="tests/YhLibrary.Wpf.Tests/YhLibrary.Wpf.Tests.csproj" />
   </Folder>
 </Solution>

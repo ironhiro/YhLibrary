@@ -26,7 +26,8 @@ YhLibrary.slnx
 │   ├── YhLibrary.Sockets       TCP 프레임 클라이언트/서버 + UDP 데이터그램
 │   ├── YhLibrary.Serial        SerialPort 래퍼 (RS-232)
 │   ├── YhLibrary.Mdb           MDB(자판기 버스) 프레임 primitives + transport
-│   └── YhLibrary.Native        P/Invoke 편의 기능: NativeDll, 마샬링 RAII, 에러 헬퍼
+│   ├── YhLibrary.Native        P/Invoke 편의 기능: NativeDll, 마샬링 RAII, 에러 헬퍼
+│   └── YhLibrary.Wpf           WPF 공용 조각 (net10.0-windows): 변환기, Motion·부착 동작, TransitionContent, 전역 단축키, 맨 앞 창 감시
 ├── tests/                     ← MSTest 프로젝트
 │   ├── YhLibrary.Framing.Tests           (49)
 │   ├── YhLibrary.Serialization.Tests     (61)
@@ -34,12 +35,13 @@ YhLibrary.slnx
 │   ├── YhLibrary.Grpc.Tests              (26)
 │   ├── YhLibrary.Sockets.Tests           (21)
 │   ├── YhLibrary.Mdb.Tests               (40)
-│   └── YhLibrary.Native.Tests            (42)
+│   ├── YhLibrary.Native.Tests            (42)
+│   └── YhLibrary.Wpf.Tests               (14)
 └── samples/
     └── YhLibrary.WpfDemo      모든 모듈을 탭으로 시연하는 WPF 앱 + Serilog 파일 로깅
 ```
 
-**총 304개 단위 테스트 (7개 테스트 프로젝트).**
+**총 318개 단위 테스트 (8개 테스트 프로젝트).**
 
 ## 모듈 의존 관계
 
@@ -156,3 +158,18 @@ dotnet run --project samples/YhLibrary.WpfDemo
 ## 라이선스
 
 개인 프로젝트, 라이선스 미지정.
+
+## YhLibrary.Wpf
+
+WPF 앱에서 되풀이해 쓰는 조각. `net10.0-windows`, 외부 패키지 없음. XAML에서는 네임스페이스 하나로 쓴다:
+`xmlns:yh="https://github.com/ironhiro/YhLibrary/wpf"`.
+
+| 네임스페이스 | 형식 | 하는 일 |
+|---|---|---|
+| `YhLibrary.Wpf.Converters` | `InverseBoolConverter`, `InverseBoolToVisibilityConverter`, `BoolToIndexConverter`, `IndexToNumberConverter` | bool 반전, true면 숨김, bool ↔ 0/1, 0부터 순번 → "01" |
+| `YhLibrary.Wpf.Animation` | `Motion` | 200ms ease-out 공용 움직임(`To`, `FadeIn`), 부착 동작 `Motion.FadeOnShow`, Windows 애니메이션 설정 존중(`ApplySystemSetting`) |
+| `YhLibrary.Wpf.Controls` | `TransitionContent`, `SlidingIndicator` | 페이지 교차 전환(이전 화면을 그림으로 찍어 흐리게) + ViewModel 형식별 화면 캐시·`Prewarm`, 고른 항목 표시를 미끄러뜨리기 |
+| `YhLibrary.Wpf.Behaviors` | `FocusVisual` | `DisableGlobally()`: 앱 전체 포커스 테두리 끄기 |
+| `YhLibrary.Wpf.Input` | `Hotkey`, `HotkeyBox`, `GlobalHotkeyService` | "Ctrl+Alt+R" 파싱·표시, 키 조합 입력 상자, RegisterHotKey 전역 단축키 |
+| `YhLibrary.Wpf.Interop` | `ForegroundWatcher` | 맨 앞 창이 이 프로세스의 창인지 감시(SetWinEventHook) |
+| `YhLibrary.Wpf.Imaging` | `ImageHelper` | `LoadUnlocked`: 파일을 잠그지 않고 이미지 읽기 |
