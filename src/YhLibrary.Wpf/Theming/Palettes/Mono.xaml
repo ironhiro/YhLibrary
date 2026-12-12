@@ -1,0 +1,14 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- 흰·검정. 색이 있는 것은 경고뿐이다 -->
+    <SolidColorBrush x:Key="Yh.Surface" Color="#0C0C0D" />
+    <SolidColorBrush x:Key="Yh.SurfaceRaised" Color="#1D1D1F" />
+    <SolidColorBrush x:Key="Yh.Line" Color="#2A2A2D" />
+    <SolidColorBrush x:Key="Yh.Track" Color="#262629" />
+    <SolidColorBrush x:Key="Yh.Ink" Color="#F5F5F5" />
+    <SolidColorBrush x:Key="Yh.InkMuted" Color="#909095" />
+    <SolidColorBrush x:Key="Yh.Accent" Color="#F0F0F0" />
+    <SolidColorBrush x:Key="Yh.AccentSoft" Color="#2CF0F0F0" />
+    <SolidColorBrush x:Key="Yh.Alert" Color="#FF6B5E" />
+    <SolidColorBrush x:Key="Yh.AlertSoft" Color="#30FF6B5E" />
+</ResourceDictionary>

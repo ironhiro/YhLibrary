@@ -6,4 +6,5 @@ using System.Windows.Markup;
 [assembly: XmlnsDefinition("https://github.com/ironhiro/YhLibrary/wpf", "YhLibrary.Wpf.Controls")]
 [assembly: XmlnsDefinition("https://github.com/ironhiro/YhLibrary/wpf", "YhLibrary.Wpf.Behaviors")]
 [assembly: XmlnsDefinition("https://github.com/ironhiro/YhLibrary/wpf", "YhLibrary.Wpf.Input")]
+[assembly: XmlnsDefinition("https://github.com/ironhiro/YhLibrary/wpf", "YhLibrary.Wpf.Theming")]
 [assembly: XmlnsPrefix("https://github.com/ironhiro/YhLibrary/wpf", "yh")]
