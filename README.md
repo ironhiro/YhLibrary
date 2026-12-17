@@ -170,10 +170,12 @@ WPF 앱에서 되풀이해 쓰는 조각. `net10.0-windows`, 외부 패키지 �
 | `YhLibrary.Wpf.Animation` | `Motion` | 200ms ease-out 공용 움직임(`To`, `FadeIn`), 부착 동작 `Motion.FadeOnShow`, Windows 애니메이션 설정 존중(`ApplySystemSetting`) |
 | `YhLibrary.Wpf.Controls` | `TransitionContent`, `SlidingIndicator` | 페이지 교차 전환(이전 화면을 그림으로 찍어 흐리게) + ViewModel 형식별 화면 캐시·`Prewarm`, 고른 항목 표시를 미끄러뜨리기 |
 | `YhLibrary.Wpf.Controls` | `HistoryGraph`, `BarStrip`, `SegmentMeter` | 최근 값 흐름(위아래 두 계열 가능), 값마다 세로 막대, 가로 양 표시(칸·이어진 막대). 색은 `Fill`·`Stroke`·`Track`으로 받는다 |
+| `YhLibrary.Wpf.Controls` | `MotionIcon` | 값(0~100)이 클수록 빨리 움직이는 그림: 달리는 고양이(`Cat`), 값만큼 차는 물(`Water`), 도는 팬(`Fan`) |
 | `YhLibrary.Wpf.Controls` | `TrayIcon` | 트레이 아이콘: `Source`·`Text`·`ContextMenu`·`Click`. 탐색기가 다시 시작돼도 유지 |
 | `YhLibrary.Wpf.Behaviors` | `FocusVisual` | `DisableGlobally()`: 앱 전체 포커스 테두리 끄기 |
+| `YhLibrary.Wpf.Behaviors` | `ClickMenu` | `ClickMenu.IsEnabled`: 단추를 왼쪽 클릭해도 자기 `ContextMenu` 열기 |
 | `YhLibrary.Wpf.Behaviors` | `FloatingWindow` | 떠 있는 위젯 창: 끌어 옮기기·가장자리 붙기, 위치(`X`·`Y`)와 배율(`Zoom`, Ctrl+휠) 양방향 바인딩, 처음에는 세로 모니터 오른쪽 위 |
-| `YhLibrary.Wpf.Theming` | `DarkPalette` | 어두운 색 묶음 `MintBlack`·`Mono`를 실행 중에 바꿔 끼우기(`Yh.*` 키를 `DynamicResource`로). `Theming/DarkMenu.xaml`을 합치면 컨텍스트 메뉴도 같은 색 |
+| `YhLibrary.Wpf.Theming` | `DarkPalette` | 어두운 색 묶음 `MintBlack`·`Mono`를 실행 중에 바꿔 끼우기(`Yh.*` 키를 `DynamicResource`로). `Theming/DarkMenu.xaml`을 합치면 컨텍스트 메뉴, `Theming/DarkInputs.xaml`을 합치면 `TextBox`·`CheckBox`·`ScrollBar`도 같은 색 |
 | `YhLibrary.Wpf.Input` | `Hotkey`, `HotkeyBox`, `GlobalHotkeyService` | "Ctrl+Alt+R" 파싱·표시, 키 조합 입력 상자, RegisterHotKey 전역 단축키 |
 | `YhLibrary.Wpf.Interop` | `ForegroundWatcher` | 맨 앞 창이 이 프로세스의 창인지 감시(SetWinEventHook) |
 | `YhLibrary.Wpf.Interop` | `Monitors`, `PixelRect` | 모니터별 작업 영역 조회, 물리 픽셀 사각형의 붙이기·가두기 계산 |
